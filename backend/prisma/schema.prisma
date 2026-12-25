@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Status {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id          Int          @id @default(autoincrement())
+  name        String       @db.VarChar(100)
+  email       String       @unique @db.VarChar(191)
+  memberships Membership[]
+
+  @@map("users")
+}
+
+model Organization {
+  id          Int          @id @default(autoincrement())
+  name        String       @db.VarChar(100)
+  slug        String       @unique @db.VarChar(80)
+  memberships Membership[]
+  projects    Project[]
+
+  @@map("organizations")
+}
+
+model Membership {
+  orgId        Int          @map("org_id")
+  userId       Int          @map("user_id")
+  role         Role         @default(MEMBER)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  tasks        Task[]
+
+  @@id([orgId, userId])
+  @@index([userId])
+  @@map("memberships")
+}
+
+model Project {
+  id           Int          @id @default(autoincrement())
+  orgId        Int          @map("org_id")
+  name         String       @db.VarChar(100)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  tasks        Task[]
+
+  @@unique([orgId, id])
+  @@unique([orgId, name])
+  @@map("projects")
+}
+
+model Task {
+  id         Int         @id @default(autoincrement())
+  orgId      Int         @map("org_id")
+  projectId  Int         @map("project_id")
+  assigneeId Int?        @map("assignee_id")
+  title      String      @db.VarChar(160)
+  status     Status      @default(TODO)
+  dueAt      DateTime?   @map("due_at")
+  project    Project     @relation(fields: [orgId, projectId], references: [orgId, id], onDelete: Restrict, onUpdate: Restrict)
+  assignee   Membership? @relation(fields: [orgId, assigneeId], references: [orgId, userId], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([orgId, projectId, dueAt])
+  @@index([orgId, assigneeId])
+  @@map("tasks")
+}
