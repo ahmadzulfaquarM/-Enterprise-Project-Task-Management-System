@@ -1,0 +1,12 @@
+# Use this workspace to collaborate
+workspace:
+  id: 11d31bbf-7e38-4280-8b57-7447949f858a
+
+localResources:
+  collections:
+    - ../docs/Day2.postman_collection.json
+    - ../docs/Day3.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/EPTMS Day 3: 1341db0c-6e94-40f7-a0ac-b68374aabd75

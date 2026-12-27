@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/auth/refresh"
+method: POST
+headers:
+  X-EPTMS: "1"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("HTTP 200",()=>pm.response.to.have.status(200));
+      if(pm.response.code===200)pm.collectionVariables.set("access",pm.response.json().data.accessToken);
+    language: text/javascript
+order: 4000
