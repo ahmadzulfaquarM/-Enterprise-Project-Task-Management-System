@@ -32,6 +32,8 @@ model User {
 }
 
 model Organization {
+  invitations Invitation[]
+  revision    Int          @default(0)
   id          Int          @id @default(autoincrement())
   name        String       @db.VarChar(100)
   slug        String       @unique @db.VarChar(80)
@@ -93,4 +95,21 @@ model Session {
 
   @@index([userId, revokedAt])
   @@map("sessions")
+}
+
+model Invitation {
+  id           String       @id @db.Char(36)
+  orgId        Int          @map("org_id")
+  email        String       @db.VarChar(191)
+  invitedBy    Int          @map("invited_by")
+  role         Role
+  tokenHash    String       @unique @map("token_hash") @db.Char(64)
+  expiresAt    DateTime     @map("expires_at")
+  acceptedAt   DateTime?    @map("accepted_at")
+  revokedAt    DateTime?    @map("revoked_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, email])
+  @@map("invitations")
 }

@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/organizations"
+method: POST
+headers:
+  Authorization: Bearer {{ownerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Example Company",
+      "slug": "{{company}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected 201",()=>pm.response.to.have.status(201));
+      if(pm.response.code===201)pm.collectionVariables.set("orgId",pm.response.json().data.id);
+    language: text/javascript
+order: 5000

@@ -7,6 +7,9 @@ localResources:
     - ../docs/Day2.postman_collection.json
     - ../docs/Day3.postman_collection.json
 
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
 cloudResources:
   collections:
     ../postman/collections/EPTMS Day 3: 1341db0c-6e94-40f7-a0ac-b68374aabd75
+    ../postman/collections/EPTMS Day 4: ce9278a2-ebbb-42b1-aefa-4df19873c62d

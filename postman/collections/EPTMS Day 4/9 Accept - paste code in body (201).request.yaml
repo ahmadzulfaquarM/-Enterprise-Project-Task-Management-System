@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/organizations/invitations/accept"
+method: POST
+headers:
+  Authorization: Bearer {{guestToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "token": "PASTE_CODE_HERE"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected 201",()=>pm.response.to.have.status(201));
+    language: text/javascript
+order: 9000

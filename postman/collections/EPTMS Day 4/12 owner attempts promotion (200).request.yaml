@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/organizations/{{orgId}}/members/{{guestId}}/role"
+method: PATCH
+headers:
+  Authorization: Bearer {{ownerToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "role": "MANAGER"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Expected 200",()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 12000

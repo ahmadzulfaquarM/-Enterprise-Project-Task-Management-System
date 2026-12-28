@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/api/v1/organizations/{{orgId}}/members"
+method: GET
+headers:
+  Authorization: Bearer {{ownerToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Expected 200",()=>pm.response.to.have.status(200));
+      for(const k of ["owner","guest","pass","company","ownerToken","guestToken","orgId","guestId"])pm.collectionVariables.unset(k);
+    language: text/javascript
+order: 13000
